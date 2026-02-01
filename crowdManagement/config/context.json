@@ -1,0 +1,49 @@
+{
+  "camera": {
+    "camera_id": "CAM_01",
+    "mounting_type": "fixed",
+    "view_type": "top-angle",
+    "coverage_area_m2": 1200,
+    "frame_rate": 25
+  },
+
+  "zones": [
+    {
+      "zone_id": "Z1",
+      "zone_type": "corridor",
+      "area_m2": 300,
+      "max_safe_capacity": 450,
+      "safe_density": 2.5,
+      "critical_density": 4.0,
+      "priority_level": "high"
+    },
+    {
+      "zone_id": "Z2",
+      "zone_type": "open_area",
+      "area_m2": 600,
+      "max_safe_capacity": 800,
+      "safe_density": 2.0,
+      "critical_density": 3.5,
+      "priority_level": "medium"
+    }
+  ],
+
+  "gates": [
+    {
+      "gate_id": "G1",
+      "zone_id": "Z1",
+      "gate_type": "exit",
+      "width_m": 2.5,
+      "direction_constraint": "one-way",
+      "max_flow_rate_ppm": 90
+    },
+    {
+      "gate_id": "G2",
+      "zone_id": "Z2",
+      "gate_type": "entry",
+      "width_m": 3.0,
+      "direction_constraint": "two-way",
+      "max_flow_rate_ppm": 120
+    }
+  ]
+}
