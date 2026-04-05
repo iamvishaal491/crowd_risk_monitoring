@@ -7,9 +7,10 @@ import numpy as np
 import streamlit as st
 from PIL import Image
 
-# Add src to path
+# Add backend/src to path
 import sys
-_SRC_DIR = Path(__file__).parent / "src"
+_BACKEND_DIR = Path(__file__).parent.parent / "backend"
+_SRC_DIR = _BACKEND_DIR / "src"
 if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
@@ -85,8 +86,8 @@ video_file = st.sidebar.file_uploader("Upload Video", type=["mp4", "avi", "mov"]
 # Sample Video Option
 sample_videos = {
     "None": None,
-    "Crowd Activity": "data/raw/videos/Crowd-Activity-All.avi",
-    "Abandoned Blob": "data/raw/videos/abandoned-blob.avi"
+    "Crowd Activity": "../database/raw/videos/Crowd-Activity-All.avi",
+    "Abandoned Blob": "../database/raw/videos/abandoned-blob.avi"
 }
 selected_sample = st.sidebar.selectbox("Or select a Sample Video", list(sample_videos.keys()))
 
@@ -97,7 +98,8 @@ safe_t = st.sidebar.slider("Safe Density (people/m²)", 0.5, 4.0, 2.0)
 crit_t = st.sidebar.slider("Critical Density (people/m²)", 2.5, 8.0, 4.0)
 
 # Paths
-CONTEXT_PATH = "config/context.json"
+CONTEXT_PATH = "../backend/config/context.json"
+MODEL_PATH = "../backend/yolov8n.pt"
 
 # Layout
 col_video, col_stats = st.columns([2, 1])
@@ -133,7 +135,7 @@ if video_source:
         height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
         
         # Initialize Extractors
-        extractor = FrameFeatureExtractor(CONTEXT_PATH, width, height, conf=conf_threshold)
+        extractor = FrameFeatureExtractor(CONTEXT_PATH, width, height, model_path=MODEL_PATH, conf=conf_threshold)
         risk_engine = get_risk_engine(CONTEXT_PATH)
         
         # Override thresholds from sidebar

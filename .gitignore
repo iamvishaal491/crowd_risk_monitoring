@@ -1,5 +1,5 @@
 # Python
-__pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.so
@@ -22,15 +22,15 @@ wheels/
 *.egg
 
 # Pytest
-.pytest_cache/
+**/.pytest_cache/
 
 # Models
 *.pt
 *.pkl
-models/
+backend/models/
 
 # Data
-data/raw/videos/
+database/raw/videos/
 
 # Temporary files
 test_output.txt
